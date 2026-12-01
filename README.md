@@ -1,7 +1,7 @@
-# CITS (JXON)
+# SYNLORA
 
 ## Overview
-CITS/JXON is a multi-tenant IT service management platform designed for high-velocity support teams. It combines intelligent ticket handling, tiered collaboration, real-time incident coordination, and a full customer portal.
+SYNLORA is a multi-tenant IT service management platform designed for high-velocity support teams. It combines intelligent ticket handling, tiered collaboration, real-time incident coordination, and a full customer portal.
 
 ## Key Features
 
