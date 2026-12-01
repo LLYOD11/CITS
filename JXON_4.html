@@ -714,8 +714,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh
 <div class="login-card">
 <div class="login-header">
 <div class="logo-box">C</div>
-<h1>CITS Login</h1>
-<p>Collaborative Intelligence Ticketing System v2.1</p>
+<h1>SYNLORA Login</h1>
+<p>Intelligence, Connected.</p>
 </div>
 <div class="login-tabs">
 <button class="login-tab active" onclick="switchLoginTab('roles')" id="tab-roles">Select Role</button>
@@ -851,7 +851,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh
 <div class="topbar" id="topbar" style="display:none;">
 <a class="logo" onclick="navigateTo('dashboard')">
 <div class="logo-icon">C</div>
-<span>CITS</span>
+<span>SYNLORA</span>
 </a>
 <div class="topbar-spacer"></div>
 <div class="tier-badge-topbar" id="tierBadge"></div>
@@ -1781,7 +1781,7 @@ Maine Industries</option>
 
 <script>
 // ═══════════════════════════════════════════════════════════════
-// CITS v2.1 — ENTERPRISE INCIDENT MANAGEMENT PLATFORM
+// SYNLORA v2.1 — ENTERPRISE INCIDENT MANAGEMENT PLATFORM
 // Integrated: Customer Portal | RBAC | Companies | Assets | KB
 // | REST API | Email | Automation | Analytics | Audit Logs
 // ═══════════════════════════════════════════════════════════════
@@ -1993,9 +1993,9 @@ function initLogin(){
   renderRoleSelection();
   renderTierSelection();
   renderLoginUsers();
-  const savedUser = localStorage.getItem('cits_current_user');
-  const savedTier = localStorage.getItem('cits_current_tier');
-  const savedRole = localStorage.getItem('cits_current_role');
+  const savedUser = localStorage.getItem('SYNLORA_current_user');
+  const savedTier = localStorage.getItem('SYNLORA_current_tier');
+  const savedRole = localStorage.getItem('SYNLORA_current_role');
   if(savedUser && savedTier && savedRole){
     const user = JON_TEAM.find(u=>u.name===savedUser);
     if(user){
@@ -2087,9 +2087,9 @@ function selectUser(name){
     return;
   }
   const effectiveTier = user.tier==='admin'?'admin':(selectedTierForLogin||user.tier);
-  localStorage.setItem('cits_current_user',name);
-  localStorage.setItem('cits_current_tier',effectiveTier);
-  localStorage.setItem('cits_current_role',selectedRoleForLogin);
+  localStorage.setItem('SYNLORA_current_user',name);
+  localStorage.setItem('SYNLORA_current_tier',effectiveTier);
+  localStorage.setItem('SYNLORA_current_role',selectedRoleForLogin);
   CURRENT_USER = name;
   CURRENT_TIER = effectiveTier;
   CURRENT_ROLE = selectedRoleForLogin;
@@ -2108,9 +2108,9 @@ function showCurrentUser(user){
 
 function ssoLogin(provider){
   const user = JON_TEAM[0];
-  localStorage.setItem('cits_current_user',user.name);
-  localStorage.setItem('cits_current_tier','admin');
-  localStorage.setItem('cits_current_role','staff');
+  localStorage.setItem('SYNLORA_current_user',user.name);
+  localStorage.setItem('SYNLORA_current_tier','admin');
+  localStorage.setItem('SYNLORA_current_role','staff');
   CURRENT_USER = user.name;
   CURRENT_TIER = 'admin';
   CURRENT_ROLE = 'staff';
@@ -2131,10 +2131,10 @@ function emailLogin(){
       CURRENT_TIER = 'customer';
       CURRENT_ROLE = 'customer';
       CURRENT_COMPANY = customer.company;
-      localStorage.setItem('cits_current_user',customer.name);
-      localStorage.setItem('cits_current_tier','customer');
-      localStorage.setItem('cits_current_role','customer');
-      localStorage.setItem('cits_current_company',customer.company);
+      localStorage.setItem('SYNLORA_current_user',customer.name);
+      localStorage.setItem('SYNLORA_current_tier','customer');
+      localStorage.setItem('SYNLORA_current_role','customer');
+      localStorage.setItem('SYNLORA_current_company',customer.company);
       document.getElementById('cuAvatar').textContent = customer.avatar;
       document.getElementById('cuName').textContent = customer.name;
       document.getElementById('cuRole').textContent = 'Customer — '+customer.company;
@@ -2150,10 +2150,10 @@ function emailLogin(){
   let user = JON_TEAM.find(u=>u.name==='Tshepiso Rampya');
   if(!user) user = JON_TEAM[0];
   const effectiveTier = user.tier==='admin'?'admin':(selectedTierForLogin||user.tier);
-  localStorage.setItem('cits_current_user',user.name);
-  localStorage.setItem('cits_current_tier',effectiveTier);
-  localStorage.setItem('cits_current_role',selectedRoleForLogin||'staff');
-  localStorage.setItem('cits_current_company',company);
+  localStorage.setItem('SYNLORA_current_user',user.name);
+  localStorage.setItem('SYNLORA_current_tier',effectiveTier);
+  localStorage.setItem('SYNLORA_current_role',selectedRoleForLogin||'staff');
+  localStorage.setItem('SYNLORA_current_company',company);
   CURRENT_USER = user.name;
   CURRENT_TIER = effectiveTier;
   CURRENT_ROLE = selectedRoleForLogin||'staff';
@@ -2164,10 +2164,10 @@ function emailLogin(){
 }
 
 function logout(){
-  localStorage.removeItem('cits_current_user');
-  localStorage.removeItem('cits_current_tier');
-  localStorage.removeItem('cits_current_role');
-  localStorage.removeItem('cits_current_company');
+  localStorage.removeItem('SYNLORA_current_user');
+  localStorage.removeItem('SYNLORA_current_tier');
+  localStorage.removeItem('SYNLORA_current_role');
+  localStorage.removeItem('SYNLORA_current_company');
   CURRENT_USER = null;
   CURRENT_TIER = null;
   CURRENT_ROLE = null;
@@ -2256,7 +2256,7 @@ function showUserMenu(){
 
 // ==================== STORAGE & INIT ====================
 function storageKey(key){
-  return 'cits_'+(CURRENT_USER?CURRENT_USER.replace(/\s/g,'_'):'default')+'_'+key;
+  return 'SYNLORA_'+(CURRENT_USER?CURRENT_USER.replace(/\s/g,'_'):'default')+'_'+key;
 }
 
 function init(){
@@ -2516,7 +2516,7 @@ function exportAuditLogs(){
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'cits-audit-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.download = 'SYNLORA-audit-'+new Date().toISOString().slice(0,10)+'.csv';
   a.click();
   URL.revokeObjectURL(url);
   showToast('Exported','Audit logs downloaded as CSV.','success');
@@ -3621,7 +3621,7 @@ function exportData(){
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'cits-export-'+new Date().toISOString().slice(0,10)+'.json';
+  a.download = 'SYNLORA-export-'+new Date().toISOString().slice(0,10)+'.json';
   a.click();
   URL.revokeObjectURL(url);
   showToast('Exported','Data exported as JSON.','success');
